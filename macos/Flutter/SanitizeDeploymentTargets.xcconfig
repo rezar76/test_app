@@ -1,0 +1,16 @@
+// Sanitize deployment targets for macOS builds
+// This prevents Xcode from exporting conflicting platform deployment targets
+
+// Force macOS SDK
+SDKROOT = macosx
+
+// Set macOS deployment target
+MACOSX_DEPLOYMENT_TARGET = 10.15
+
+// Explicitly clear non-macOS deployment targets to prevent conflicts
+// These empty values should prevent Xcode from exporting them
+IPHONEOS_DEPLOYMENT_TARGET = 
+TVOS_DEPLOYMENT_TARGET = 
+WATCHOS_DEPLOYMENT_TARGET = 
+XROS_DEPLOYMENT_TARGET = 
+DRIVERKIT_DEPLOYMENT_TARGET = 

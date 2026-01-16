@@ -1,0 +1,16 @@
+#!/bin/bash
+# arch - Wrapper that sanitizes environment before calling real arch
+# This intercepts arch calls (used by flutter's AOT snapshotter)
+
+# Unset all non-macOS deployment targets
+unset IPHONEOS_DEPLOYMENT_TARGET
+unset TVOS_DEPLOYMENT_TARGET  
+unset WATCHOS_DEPLOYMENT_TARGET
+unset XROS_DEPLOYMENT_TARGET
+unset DRIVERKIT_DEPLOYMENT_TARGET
+
+# Keep only macOS target
+export MACOSX_DEPLOYMENT_TARGET="${MACOSX_DEPLOYMENT_TARGET:-10.15}"
+
+# Call the real arch with all original arguments
+exec /usr/bin/arch "$@"
